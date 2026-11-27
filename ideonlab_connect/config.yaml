@@ -1,0 +1,35 @@
+name: IdeonLab Connect
+version: "0.2.0"
+slug: ideonlab_connect
+url: https://github.com/ciutfs/ideonlab-ha-addons/tree/main/ideonlab_connect
+description: Персональный HTTPS-адрес Home Assistant без проброса портов
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+stage: stable
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:connection
+panel_title: IdeonLab Connect
+panel_admin: true
+hassio_api: false
+homeassistant_api: false
+auth_api: false
+host_network: false
+backup: hot
+backup_exclude:
+  - "*.key"
+  - "*.pem"
+  - credential
+  - enrollment.token
+options:
+  upstream: http://homeassistant:8123
+  acme_email: ""
+  acme_directory: https://acme-v02.api.letsencrypt.org/directory
+schema:
+  upstream: str
+  acme_email: str?
+  acme_directory: str?
